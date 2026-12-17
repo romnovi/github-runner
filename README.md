@@ -1,10 +1,22 @@
 # Github-runner
 This is a production-ready self-hosted runner wrapped into the container.
 You need only PAT token and your organization name to start it.
-Currently, it works on linux and supports 3 platforms:
+Currently, it works on linux and supports 2 platforms:
 - x64
 - arm64
-- arm v7
+
+32-bit ARM (arm v7) is no longer built: GitHub stopped shipping `linux-arm` runners in v2.339.0.
+The last GitHub runner release for arm v7 is [v2.338.2](https://github.com/actions/runner/releases/tag/v2.338.2).
+
+The last image of this project with arm v7 is `ghcr.io/romnovi/github-runner:25`, but it bundles runner 2.321.0,
+which can no longer register (GitHub currently requires at least 2.329.0).
+To run on arm v7, build the image yourself with the last supported runner:
+
+```shell
+docker build -t github-runner src --build-arg RUNNER_PLATFORM=linux-arm --build-arg RUNNER_VERSION=2.338.2
+```
+
+This keeps working only until GitHub raises the minimum runner version above 2.338.2.
 
 I wrote a small instruction how to get PAT token here: [getting-pat-token](https://romnovi.dev/notes/github_1/#getting-pat-token)
 

@@ -1,7 +1,7 @@
 FROM ubuntu:22.04
 
 ARG RUNNER_PLATFORM=""
-ARG RUNNER_VERSION="2.321.0"
+ARG RUNNER_VERSION="2.339.1"
 
 # Update and upgrade the system
 RUN apt update -y && apt upgrade -y
