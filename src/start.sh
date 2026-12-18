@@ -14,7 +14,7 @@ REG_TOKEN=$(runner_token registration-token)
 cd /home/docker/actions-runner || exit
 # --unattended: never prompt (stdin is closed in a container, prompts would loop forever).
 # --replace: take over a leftover registration with the same name (crash, SIGKILL, failed cleanup).
-./config.sh --unattended --replace --url https://github.com/${ORG} --token ${REG_TOKEN} --name ${NAME}
+./config.sh --unattended --replace --url https://github.com/${ORG} --token ${REG_TOKEN} --name ${NAME} --labels "${LABELS:-}"
 
 cleanup() {
   echo "Removing runner..."
