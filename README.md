@@ -61,6 +61,17 @@ docker build -t github-runner src --build-arg RUNNER_PLATFORM=linux-x64
 docker build -t github-runner src --build-arg RUNNER_PLATFORM=linux-arm64
 ```
 
+## Labels
+
+GitHub adds `self-hosted`, the OS and the architecture (e.g. `Linux`, `X64`) on its own. `NAME` is only the runner's name, not a label.
+To add your own, set `LABELS` (comma-separated), for example `-e LABELS=my_host`, and target it in a workflow:
+
+```yaml
+runs-on: [self-hosted, my_host]
+```
+
+Set labels here rather than in the GitHub UI: the runner deregisters when it stops, so labels added by hand are lost.
+
 ## Building Custom Images
 
 If you need to add additional tools or dependencies to the runner, you can create a custom image using `ghcr.io/romnovi/github-runner` as a base image.
